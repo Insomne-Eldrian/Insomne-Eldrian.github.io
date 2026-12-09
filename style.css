@@ -1,102 +1,250 @@
+/* ==========================================================
+   Mis proyectos · inspirado en los menús de NieR: Automata
+   Fondo marrón grisáceo rojizo oscuro, acento crema, líneas
+   finas y esquinas rectas. Un solo tema (oscuro).
+   ========================================================== */
+
+/* --- Variables: la paleta completa vive aquí --- */
 :root {
-  --fondo: #f7f7fb;
-  --texto: #222233;
-  --acento: #5b4bdb;
-  --tarjeta: #ffffff;
+  color-scheme: dark;
+  --fondo: #3b322f;
+  --tarjeta: #332b28;
+  --borde: #62564f;
+  --grosor-borde: 2px;
+  --texto: #d0c9b5;
+  --texto-suave: #bdb49f;
+  --acento: #dcd3b6;
+  --sobre-acento: #2f2724; /* texto oscuro sobre fondo crema */
 }
 
-* {
+/* --- Base --- */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
-  line-height: 1.6;
-  background-color: var(--fondo);
+  font-family: "Nimbus Mono PS", "Courier New", Courier, monospace;
+  line-height: 1.65;
   color: var(--texto);
+  background-color: var(--fondo);
+}
+
+::selection {
+  background-color: var(--acento);
+  color: var(--sobre-acento);
 }
 
 header,
 main,
 footer {
   max-width: 900px;
-  margin: 0 auto;
+  margin: 0;
   padding: 2rem 1.5rem;
 }
 
+header {
+  padding-bottom: 1rem;
+}
+
+a {
+  color: var(--acento);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+}
+
+/* --- Títulos --- */
 h1 {
-  color: var(--acento);
-  font-size: 2.5rem;
-  margin-bottom: 0.5rem;
+  font-size: 1.75rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin: 0 0 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--borde);
 }
 
-.categorias {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.5rem;
+h2 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--texto-suave);
+  margin: 0 0 1rem;
 }
 
-.tarjeta {
-  background-color: var(--tarjeta);
-  padding: 1.5rem;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+/* Cuadradito decorativo antes de cada h2 */
+h2::before {
+  content: "";
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.6rem;
+  background-color: var(--acento);
 }
 
-.tarjeta h3 {
-  margin-top: 0;
-  color: var(--acento);
+h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin: 0 0 0.5rem;
 }
 
-footer {
-  text-align: center;
-  color: #666;
-  font-size: 0.9rem;
-}
-/* --- Navegación --- */
+/* --- Navegación (se rellena de crema al seleccionarla) --- */
 nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.25rem;
-  margin-bottom: 1.5rem;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
 }
 
 nav a {
-  color: var(--acento);
-  font-weight: 600;
+  position: relative;
+  padding: 0.35rem 0.75rem 0.15rem 1.75rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-decoration: none;
+  color: var(--texto);
+  border: var(--grosor-borde) solid var(--borde);
+  transition: background-color 0.15s ease, color 0.15s ease,
+    border-color 0.15s ease;
 }
 
-nav a:hover {
-  text-decoration: underline;
+/* Marca cuadrada, centrada a la izquierda */
+nav a::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.6rem;
+  width: 8px;
+  height: 8px;
+  transform: translateY(-50%);
+  background-color: var(--acento);
 }
 
-/* --- Tarjetas que son enlaces --- */
+nav a:hover,
+nav a:focus-visible {
+  background-color: var(--acento);
+  border-color: var(--acento);
+  color: var(--sobre-acento);
+}
+
+nav a:hover::before,
+nav a:focus-visible::before {
+  background-color: var(--sobre-acento);
+}
+
+/* --- Tarjetas --- */
+.categorias,
+.proyectos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 40rem;
+}
+
+.tarjeta {
+  position: relative;
+  padding: 0.85rem 1rem 0.85rem 2.5rem;
+  background-color: var(--tarjeta);
+  border: var(--grosor-borde) solid var(--borde);
+  transition: background-color 0.15s ease, color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+/* Marca cuadrada, centrada a la izquierda */
+.tarjeta::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  width: 8px;
+  height: 8px;
+  transform: translateY(-50%);
+  background-color: var(--acento);
+}
+
+.tarjeta p {
+  margin: 0 0 0.75rem;
+  color: var(--texto-suave);
+}
+
+.tarjeta p:last-child {
+  margin-bottom: 0;
+}
+
+/* Tarjetas que son enlaces completos: al seleccionarlas se invierten */
 a.tarjeta {
   display: block;
   color: inherit;
   text-decoration: none;
-  transition: transform 0.15s ease;
 }
 
-a.tarjeta:hover {
-  transform: translateY(-4px);
+a.tarjeta:hover,
+a.tarjeta:focus-visible {
+  background-color: var(--acento);
+  border-color: var(--acento);
+  color: var(--sobre-acento);
 }
 
-/* --- Lista de proyectos --- */
-.proyectos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
+a.tarjeta:hover p,
+a.tarjeta:focus-visible p {
+  color: inherit;
+}
+
+a.tarjeta:hover::before,
+a.tarjeta:focus-visible::before {
+  background-color: var(--sobre-acento);
+}
+
+/* --- Categorías: botones finos y largos, en una sola línea --- */
+.categorias .tarjeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1.5rem;
+  padding: 0.4rem 1rem 0.2rem 2.5rem;
+}
+
+.categorias .tarjeta h3 {
+  flex: 0 0 7rem;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.categorias .tarjeta p {
+  flex: 1 1 14rem;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* --- Tarjetas de proyecto --- */
+.proyectos .tarjeta:hover {
+  border-color: var(--acento);
 }
 
 .proyectos .tarjeta a {
-  color: var(--acento);
+  font-size: 0.85rem;
   font-weight: 600;
+  letter-spacing: 0.08em;
 }
 
 .etiquetas {
   font-size: 0.85rem;
-  color: #666;
+  letter-spacing: 0.04em;
+}
+
+/* --- Pie de página --- */
+footer {
+  max-width: none;
+  text-align: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--texto-suave);
 }
