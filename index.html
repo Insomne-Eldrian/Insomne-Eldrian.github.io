@@ -19,25 +19,129 @@
   </header>
 
   <main>
-    <h2>Categorías</h2>
-    <section class="categorias">
-      <a class="tarjeta" href="/programas/">
-        <h3>[Programas]</h3>
-        <p>Herramientas y aplicaciones.</p>
-      </a>
-      <a class="tarjeta" href="/juegos/">
-        <h3>[Juegos]</h3>
-        <p>Juegos y prototipos en desarrollo.</p>
-      </a>
-      <a class="tarjeta" href="/escritos/">
-        <h3>[Escritos]</h3>
-        <p>Reseñas, logs, etc.</p>
-      </a>
-    </section>
+    <div class="principal">
+      <h2>Categorías</h2>
+      <section class="categorias">
+        <a class="tarjeta" href="/programas/">
+          <h3>[Programas]</h3>
+          <p>Herramientas y aplicaciones.</p>
+        </a>
+        <a class="tarjeta" href="/juegos/">
+          <h3>[Juegos]</h3>
+          <p>Juegos y prototipos en desarrollo.</p>
+        </a>
+        <a class="tarjeta" href="/escritos/">
+          <h3>[Escritos]</h3>
+          <p>Reseñas, logs, etc.</p>
+        </a>
+      </section>
+
+      <h2>Progreso</h2>
+      <!--
+        Para cambiar un porcentaje, edita SOLO el número de --avance
+        (de 0 a 100) en la tarjeta que corresponda. El texto "45%" y la
+        barra se actualizan solos. Para cambiar el nombre, edita el <h3>.
+        Para añadir otra tarjeta, copia y pega un bloque <article>.
+
+        [Reli] Esto no supe hacerlo por mi cuenta, así que; ¡gracias, Claude!.
+      -->
+      <section class="caja">
+        <article class="tarjeta avance" style="--avance: 45">
+          <div class="avance-cabecera">
+            <h3>[Proyecto 1]</h3>
+            <span class="avance-valor"></span>
+          </div>
+          <div class="avance-barra"></div>
+        </article>
+
+        <article class="tarjeta avance" style="--avance: 70">
+          <div class="avance-cabecera">
+            <h3>[Proyecto 2]</h3>
+            <span class="avance-valor"></span>
+          </div>
+          <div class="avance-barra"></div>
+        </article>
+
+        <article class="tarjeta avance" style="--avance: 15">
+          <div class="avance-cabecera">
+            <h3>[Proyecto 3]</h3>
+            <span class="avance-valor"></span>
+          </div>
+          <div class="avance-barra"></div>
+        </article>
+      </section>
+    </div>
+
+    <aside class="lateral">
+      <h2>[Ejemplo]</h2>
+      <div class="tarjeta visitas">
+        <p class="visitas-numero">Visitas: <strong id="visitas-total">—</strong></p>
+        <p class="visitas-frase" id="visitas-frase"></p>
+      </div>
+
+      <!--
+        FRASES: cada <li> es una frase. Para añadir una, copia una línea
+        y cámbiale el texto; para quitar una, borra su línea. En cada
+        visita se muestra una distinta (sin repetir la anterior).
+        Esta lista no se ve en la página; solo la lee el script.
+
+        [Reli] Una vez más, esto no pude hacerlo por mi cuenta;
+        y créanme; lo intenté. 
+      -->
+      <ul id="frases" hidden>
+        <li>¡Bienvenido!</li>
+        <li>Gracias por pasarte.</li>
+        <li>Hoy es un buen día.</li>
+        <li>Hay más cosas en camino.</li>
+        <li>Ponte cómodo.</li>
+      </ul>
+    </aside>
   </main>
 
   <footer>
     <p>© 2026 Reli.</p>
   </footer>
+
+  <script>
+    (function () {
+      var elTotal = document.getElementById("visitas-total");
+      var elFrase = document.getElementById("visitas-frase");
+
+      /* --- Contador de visitas (PRUEBA) ---
+         Ahora mismo cuenta las visitas hechas desde ESTE navegador
+         (se guarda en localStorage). Un total real para todos los
+         visitantes necesita un servicio externo; cuando lo tengas,
+         basta con sustituir este bloque para que 'total' sea el
+         número que devuelva ese servicio. */
+      var total = null;
+      try {
+        total = (parseInt(localStorage.getItem("reliweb-visitas"), 10) || 0) + 1;
+        localStorage.setItem("reliweb-visitas", String(total));
+      } catch (e) {}
+      elTotal.textContent = total === null ? "—" : total;
+
+      /* --- Frase aleatoria, distinta a la de la visita anterior --- */
+      var frases = [];
+      var items = document.querySelectorAll("#frases li");
+      for (var i = 0; i < items.length; i++) {
+        var texto = items[i].textContent.trim();
+        if (texto) frases.push(texto);
+      }
+      if (!frases.length) return;
+
+      var anterior = -1;
+      try {
+        anterior = parseInt(localStorage.getItem("reliweb-frase"), 10);
+        if (isNaN(anterior)) anterior = -1;
+      } catch (e) {}
+
+      var indice = Math.floor(Math.random() * frases.length);
+      if (frases.length > 1 && indice === anterior) {
+        indice = (indice + 1 + Math.floor(Math.random() * (frases.length - 1))) % frases.length;
+      }
+      elFrase.textContent = frases[indice];
+      try { localStorage.setItem("reliweb-frase", String(indice)); } catch (e) {}
+    })();
+  </script>
 </body>
 </html>

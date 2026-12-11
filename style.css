@@ -1,7 +1,7 @@
 /* ==========================================================
-   Mis proyectos · inspirado en los menús de NieR: Automata
+   [Reliweb] Inspirado en los menús de NieR: Automata
    Fondo marrón grisáceo rojizo oscuro, acento crema, líneas
-   finas y esquinas rectas. Un solo tema (oscuro).
+   finas y esquinas rectas. Un solo tema (oscuro). [Fuck the light theme users].
    ========================================================== */
 
 /* --- Variables: la paleta completa vive aquí --- */
@@ -47,6 +47,21 @@ footer {
 
 header {
   padding-bottom: 1rem;
+}
+
+/* Dos columnas: contenido principal y, a la derecha, el lateral.
+   El lateral solo ocupa la parte de arriba (align-items: start). */
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 40rem) minmax(0, 1fr);
+  column-gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 56rem) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 a {
@@ -147,6 +162,7 @@ nav a:focus-visible::before {
   flex-direction: column;
   gap: 0.6rem;
   max-width: 40rem;
+  margin-bottom: 2rem;
 }
 
 .tarjeta {
@@ -238,6 +254,116 @@ a.tarjeta:focus-visible::before {
 .etiquetas {
   font-size: 0.85rem;
   letter-spacing: 0.04em;
+}
+
+/* --- Progreso: caja con tarjetas de avance ---
+   La caja es estática (sin marca ni cambio de color).
+   Cada tarjeta lee su porcentaje de --avance (0 a 100),
+   definido en el HTML: style="--avance: 45". */
+.caja {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 40rem;
+  margin-bottom: 2rem;
+  padding: 0.75rem;
+  background-color: var(--tarjeta);
+  border: var(--grosor-borde) solid var(--borde);
+}
+
+.avance {
+  background-color: var(--fondo);
+  /* El número escrito en --avance se convierte en el texto "45%" */
+  counter-reset: avance var(--avance);
+}
+
+/* La marca se alinea con la fila del nombre, no con toda la tarjeta */
+.avance::before {
+  top: 1.75rem;
+}
+
+.avance-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.avance-cabecera h3 {
+  margin: 0;
+}
+
+.avance-valor {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.avance-valor::after {
+  content: counter(avance) "%";
+}
+
+/* Barra fina: el relleno mide --avance por ciento */
+.avance-barra {
+  height: 6px;
+  margin-top: 0.6rem;
+  border: 1px solid var(--borde);
+  transition: border-color 0.15s ease;
+}
+
+.avance-barra::before {
+  content: "";
+  display: block;
+  height: 100%;
+  width: calc(var(--avance) * 1%);
+  background-color: var(--acento);
+  transition: background-color 0.15s ease;
+}
+
+/* Al pasar el cursor, la tarjeta se invierte (como las categorías) */
+.avance:hover,
+.avance:focus-within {
+  background-color: var(--acento);
+  border-color: var(--acento);
+  color: var(--sobre-acento);
+}
+
+.avance:hover::before,
+.avance:focus-within::before {
+  background-color: var(--sobre-acento);
+}
+
+.avance:hover .avance-barra {
+  border-color: var(--sobre-acento);
+}
+
+.avance:hover .avance-barra::before {
+  background-color: var(--sobre-acento);
+}
+
+/* --- Lateral: caja de visitas ---
+   Es una .tarjeta (con su cuadradito) pero NO es un enlace, así que
+   no cambia de color al pasar el cursor. */
+.lateral {
+  max-width: 16rem;
+}
+
+.visitas {
+  font-size: 0.9rem;
+}
+
+.visitas p {
+  margin: 0;
+}
+
+.visitas-numero {
+  color: var(--texto);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.visitas-frase {
+  margin-top: 0.35rem;
+  min-height: 1.65em; /* evita saltos mientras se carga la frase */
 }
 
 /* --- Pie de página --- */
