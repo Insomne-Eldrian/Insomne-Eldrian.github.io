@@ -7,13 +7,48 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <header>
+  <!-- Barra superior: botones a la izquierda, caja de visitas a la derecha -->
+  <div class="barra">
     <nav>
       <a href="/">[Inicio]</a>
       <a href="/programas/">[Programas]</a>
       <a href="/juegos/">[Juegos]</a>
       <a href="/escritos/">[Escritos]</a>
     </nav>
+
+    <aside class="lateral">
+      <div class="tarjeta visitas">
+        <p class="visitas-numero">Visitas: <strong id="visitas-total">—</strong></p>
+        <p class="visitas-frase" id="visitas-frase"></p>
+      </div>
+
+      <!--
+        FRASES: cada <li> es una frase. Para añadir una, copia una línea
+        y cámbiale el texto; para quitar una, borra su línea. En cada
+        visita se muestra una distinta (sin repetir la anterior).
+        Esta lista no se ve en la página; solo la lee el script.
+
+        [Reli] Una vez más, esto no pude hacerlo por mi cuenta;
+        y créanme; lo intenté.
+      -->
+      <ul id="frases" hidden>
+        <li>Viaje antes que Destino.</li>
+        <li>«¿Imágen o texto?» -Dcroc (EyL).</li>
+        <li>«Todos los caminos llevan a Lovecraft» -Dcock (EyL).</li>
+        <li>«Escritura y...» -Jhello (EyL).</li>
+        <li>«Si tus tetas fuesen un par de copas yo sería Isabel Díaz Ayuso» -AngelBard (EyL).</li>
+        <li>«Buenos días estrellitas» -Dai (EyL).</li>
+        <li>«Las tetas grandes llenan las manos de un hombre. Pero las pequeñas llenan su corazón» -Su filósofo favorito (EyL).</li>
+        <li>«Las frases épicas o inspiradoras no me salen, pues está no es ninguna de las dos claramente» -Jay & Blue (EyL).</li>
+        <li>«Esta página web ha sido diseñada por Queso Rete» -Queso Rete (EyL).</li>
+        <li>«El ser humano es bueno por naturaleza y es la poesía la que lo hace ser basura o algo así leí en Twitter» -Chiposa (EyL).</li>
+        <li>«Usuario nuevo, atrapenlo, hay que sacrificarlo para la diosa Sai».</li>
+        <li>«Lo mejor ya pasó, creo; pero una que otra tarde todavía me sorprendo riendo solo, como antes» -Paverito (EyL).</li>
+      </ul>
+    </aside>
+  </div>
+
+  <header>
     <h1>Mis proyectos.</h1>
     <p>Bienvenido. Aquí reúno todo lo que voy creando.</p>
   </header>
@@ -71,31 +106,6 @@
         </article>
       </section>
     </div>
-
-    <aside class="lateral">
-      <h2>[Ejemplo]</h2>
-      <div class="tarjeta visitas">
-        <p class="visitas-numero">Visitas: <strong id="visitas-total">—</strong></p>
-        <p class="visitas-frase" id="visitas-frase"></p>
-      </div>
-
-      <!--
-        FRASES: cada <li> es una frase. Para añadir una, copia una línea
-        y cámbiale el texto; para quitar una, borra su línea. En cada
-        visita se muestra una distinta (sin repetir la anterior).
-        Esta lista no se ve en la página; solo la lee el script.
-
-        [Reli] Una vez más, esto no pude hacerlo por mi cuenta;
-        y créanme; lo intenté. 
-      -->
-      <ul id="frases" hidden>
-        <li>¡Bienvenido!</li>
-        <li>Gracias por pasarte.</li>
-        <li>Hoy es un buen día.</li>
-        <li>Hay más cosas en camino.</li>
-        <li>Ponte cómodo.</li>
-      </ul>
-    </aside>
   </main>
 
   <footer>
