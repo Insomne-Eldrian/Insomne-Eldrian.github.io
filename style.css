@@ -370,13 +370,17 @@ a.tarjeta:focus-visible::before {
   align-self: stretch; /* la línea de separación ocupa toda la altura */
   display: flex;
   align-items: center; /* y el texto se centra dentro */
-  column-gap: 0.6em; /* el espacio entre "Visitas:" y el número */
   padding-right: 1rem;
   border-right: 1px solid var(--borde);
   color: var(--texto);
   font-weight: 600;
   letter-spacing: 0.05em;
   white-space: nowrap;
+}
+
+.visitas-numero span {
+  display: inline-flex;
+  column-gap: 0.6em; /* el espacio entre "Visitas:" y el número */
 }
 
 .visitas-frase {
@@ -426,6 +430,14 @@ a.tarjeta:focus-visible::before {
     min-height: 2.15rem;
     padding-top: 0.2rem;
     padding-bottom: 0.2rem;
+  }
+
+  /* La letra monoespaciada se dibuja un poco por encima del centro de
+     su línea: se baja solo el texto (la caja no se mueve). */
+  .visitas-numero span,
+  .visitas-frase {
+    position: relative;
+    top: 0.15rem;
   }
 }
 
