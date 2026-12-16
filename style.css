@@ -409,17 +409,23 @@ a.tarjeta:focus-visible::before {
 /* Cuando caben los botones y la caja en la misma fila, la caja se saca
    del flujo y se coloca a la derecha: así los botones y el título no se
    mueven aunque la frase sea larga o corta.
-   Su CENTRO vertical queda siempre a la altura del centro de los botones
-   (2rem de margen + la mitad de su altura, ~1.08rem); translateY(-50%)
-   hace que, si la frase es larga, la caja crezca hacia arriba y hacia
-   abajo a partes iguales. */
+   Su borde SUPERIOR queda fijo a la altura del de los botones (los 2rem
+   de margen de .barra): si la frase es larga, la caja solo crece hacia
+   abajo, y el texto sigue centrado dentro de ella.
+   El min-height es el alto de un botón, para que con una frase corta
+   la caja y los botones queden parejos. */
 @media (min-width: 83rem) {
   .lateral {
     position: absolute;
-    top: 3.08rem;
+    top: 2rem;
     right: 1.5rem;
     margin: 0;
-    transform: translateY(-50%);
+  }
+
+  .visitas {
+    min-height: 2.15rem;
+    padding-top: 0.2rem;
+    padding-bottom: 0.2rem;
   }
 }
 
