@@ -14,6 +14,9 @@
   <!-- Barra superior: botones a la izquierda, caja de visitas a la derecha -->
   <div class="barra">
     <nav>
+      <button type="button" class="atras" id="atras" aria-label="Volver a la página anterior" title="Volver">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H3M8 3L3 8l5 5"/></svg>
+      </button>
       <a href="/">[Inicio]</a>
       <a href="/programas/">[Programas]</a>
       <a href="/juegos/">[Juegos]</a>
@@ -161,5 +164,6 @@
       try { localStorage.setItem("reliweb-frase", String(indice)); } catch (e) {}
     })();
   </script>
+  <script src="/atras.js"></script>
 </body>
 </html>

@@ -156,6 +156,43 @@ nav a:focus-visible::before {
   background-color: var(--sobre-acento);
 }
 
+/* --- Botón de retroceso (cuadrado, arriba a la izquierda) --- */
+.atras {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 2.15rem;
+  min-height: 2.15rem; /* el mismo alto que los botones de al lado */
+  padding: 0;
+  color: var(--acento);
+  background-color: transparent;
+  border: var(--grosor-borde) solid var(--borde);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.atras svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.atras:hover,
+.atras:focus-visible {
+  background-color: var(--acento);
+  border-color: var(--acento);
+  color: var(--sobre-acento);
+}
+
+.atras:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+}
+
 /* --- Tarjetas --- */
 .categorias,
 .proyectos {
@@ -418,7 +455,7 @@ a.tarjeta:focus-visible::before {
    abajo, y el texto sigue centrado dentro de ella.
    El min-height es el alto de un botón, para que con una frase corta
    la caja y los botones queden parejos. */
-@media (min-width: 83rem) {
+@media (min-width: 86rem) {
   .lateral {
     position: absolute;
     top: 2rem;
