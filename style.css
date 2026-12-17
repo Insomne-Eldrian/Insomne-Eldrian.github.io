@@ -383,7 +383,7 @@ a.tarjeta:focus-visible::before {
    no cambia de color al pasar el cursor.
    Para hacerla más ancha o más estrecha, cambia el 'width' de .lateral. */
 .lateral {
-  width: 44rem;
+  width: 36rem;
   max-width: 100%;
   margin-left: auto; /* la empuja a la derecha */
   margin-bottom: 1rem;
