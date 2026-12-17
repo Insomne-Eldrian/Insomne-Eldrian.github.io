@@ -1,0 +1,55 @@
+<!--
+        Este es el .index de la página [Juegos completos].
+      -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[Juegos completos]</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Barra superior: igual que en Inicio, pero sin la caja de frases -->
+  <div class="barra">
+    <nav>
+      <button type="button" class="atras" id="atras" aria-label="Volver a la página anterior" title="Volver">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H3M8 3L3 8l5 5"/></svg>
+      </button>
+      <a href="/">[Inicio]</a>
+      <a href="/programas/">[Programas]</a>
+      <a href="/juegos/">[Juegos]</a>
+      <a href="/escritos/">[Escritos]</a>
+    </nav>
+  </div>
+
+  <header>
+    <h1>Juegos completos.</h1>
+    <p>Juegos terminados.</p>
+  </header>
+
+  <main>
+    <!--
+      Para añadir un proyecto, copia este bloque dentro de la sección
+      (y borra el aviso "Aún no hay proyectos"). El data-fecha
+      (año-mes-día) sirve para ordenar por fecha.
+
+      <a class="tarjeta" href="ENLACE" data-fecha="2026-12-17">
+        <h3>Nombre del proyecto</h3>
+        <p>Descripción corta.</p>
+      </a>
+    -->
+    <section class="proyectos" data-buscable>
+      <p>Aún no hay proyectos aquí. ¡Pronto!</p>
+
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Reli.</p>
+  </footer>
+  <script src="/atras.js"></script>
+  <script src="/buscador.js"></script>
+</body>
+</html>

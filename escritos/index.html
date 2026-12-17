@@ -30,9 +30,25 @@
   </header>
 
   <main>
-    <section class="proyectos">
-      <p>Aún no hay proyectos aquí. ¡Pronto!</p>
-
+    <h2>Subcategorías</h2>
+    <!--
+      Cada tarjeta lleva a su propia página. Para añadir otra
+      subcategoría, copia y pega un bloque <a class="tarjeta"> y crea
+      la carpeta con su index.html.
+    -->
+    <section class="categorias subcategorias" data-buscable>
+      <a class="tarjeta" href="/escritos/resenas/">
+        <h3>[Reseñas]</h3>
+        <p>Opiniones y críticas.</p>
+      </a>
+      <a class="tarjeta" href="/escritos/devlog/">
+        <h3>[Devlog]</h3>
+        <p>Diario de desarrollo de mis proyectos.</p>
+      </a>
+      <a class="tarjeta" href="/escritos/blog/">
+        <h3>[Blog]</h3>
+        <p>Entradas y reflexiones.</p>
+      </a>
     </section>
   </main>
 
@@ -40,5 +56,6 @@
     <p>© 2026 Reli.</p>
   </footer>
   <script src="/atras.js"></script>
+  <script src="/buscador.js"></script>
 </body>
 </html>

@@ -278,6 +278,130 @@ a.tarjeta:focus-visible::before {
   font-size: 0.9rem;
 }
 
+/* Subcategorías (dentro de Programas, Juegos y Escritos): mismas tarjetas
+   que las categorías, pero con la columna del nombre más ancha para que
+   quepan nombres largos como "[Juegos completos]". */
+.subcategorias .tarjeta h3 {
+  flex-basis: 12rem;
+}
+
+/* --- Buscador y botón de orden (los crea buscador.js) ---
+   Misma estética que los botones de arriba: borde fino, cuadradito
+   a la izquierda y, al seleccionarlos, se rellenan de crema. */
+.herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 40rem;
+  margin-bottom: 0.6rem;
+}
+
+.buscador {
+  position: relative;
+  flex: 1 1 14rem;
+}
+
+.buscador::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.6rem;
+  width: 8px;
+  height: 8px;
+  transform: translateY(-50%);
+  background-color: var(--acento);
+  pointer-events: none;
+}
+
+.buscador input {
+  display: block;
+  width: 100%;
+  min-height: 2.15rem; /* el mismo alto que los botones de arriba */
+  padding: 0.35rem 0.75rem 0.15rem 1.75rem;
+  font: inherit;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--texto);
+  background-color: var(--tarjeta);
+  border: var(--grosor-borde) solid var(--borde);
+  border-radius: 0;
+  transition: border-color 0.15s ease;
+}
+
+.buscador input::placeholder {
+  color: var(--texto-suave);
+  opacity: 0.7;
+}
+
+.buscador input:hover,
+.buscador input:focus {
+  border-color: var(--acento);
+}
+
+.buscador input:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+}
+
+.ordenar {
+  position: relative;
+  flex: 0 0 auto;
+  min-width: 12rem; /* para que no cambie de tamaño al rotar el texto */
+  min-height: 2.15rem;
+  padding: 0.35rem 0.75rem 0.15rem 1.75rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: left;
+  color: var(--texto);
+  background-color: transparent;
+  border: var(--grosor-borde) solid var(--borde);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.ordenar::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.6rem;
+  width: 8px;
+  height: 8px;
+  transform: translateY(-50%);
+  background-color: var(--acento);
+}
+
+.ordenar:hover,
+.ordenar:focus-visible {
+  background-color: var(--acento);
+  border-color: var(--acento);
+  color: var(--sobre-acento);
+}
+
+.ordenar:hover::before,
+.ordenar:focus-visible::before {
+  background-color: var(--sobre-acento);
+}
+
+.ordenar:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+}
+
+.sin-resultados {
+  max-width: 40rem;
+  margin: 0 0 0.6rem;
+  color: var(--texto-suave);
+}
+
+/* Lo que tenga el atributo hidden se oculta siempre (las tarjetas
+   tienen su propio 'display' y, sin esto, se seguirían viendo). */
+[hidden] {
+  display: none !important;
+}
+
 /* --- Tarjetas de proyecto --- */
 .proyectos .tarjeta:hover {
   border-color: var(--acento);
