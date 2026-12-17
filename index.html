@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <!-- Barra superior: botones a la izquierda, caja de visitas a la derecha -->
+  <!-- Barra superior: botones a la izquierda, caja de frases a la derecha -->
   <div class="barra">
     <nav>
       <button type="button" class="atras" id="atras" aria-label="Volver a la página anterior" title="Volver">
@@ -24,15 +24,15 @@
     </nav>
 
     <aside class="lateral">
-      <div class="tarjeta visitas">
-        <p class="visitas-numero"><span>Visitas: <strong id="visitas-total">—</strong></span></p>
-        <p class="visitas-frase" id="visitas-frase"></p>
+      <div class="tarjeta caja-frase">
+        <p class="frase" id="frase"></p>
       </div>
 
       <!--
         FRASES: cada <li> es una frase. Para añadir una, copia una línea
-        y cámbiale el texto; para quitar una, borra su línea. En cada
-        visita se muestra una distinta (sin repetir la anterior).
+        y cámbiale el texto; para quitar una, borra su línea. Cada vez
+        que se abre la página se muestra una distinta (sin repetir la
+        anterior).
         Esta lista no se ve en la página; solo la lee el script.
 
         [Reli] Una vez más, esto no pude hacerlo por mi cuenta;
@@ -125,23 +125,9 @@
 
   <script>
     (function () {
-      var elTotal = document.getElementById("visitas-total");
-      var elFrase = document.getElementById("visitas-frase");
+      var elFrase = document.getElementById("frase");
 
-      /* --- Contador de visitas (PRUEBA) ---
-         Ahora mismo cuenta las visitas hechas desde ESTE navegador
-         (se guarda en localStorage). Un total real para todos los
-         visitantes necesita un servicio externo; cuando lo tengas,
-         basta con sustituir este bloque para que 'total' sea el
-         número que devuelva ese servicio. */
-      var total = null;
-      try {
-        total = (parseInt(localStorage.getItem("reliweb-visitas"), 10) || 0) + 1;
-        localStorage.setItem("reliweb-visitas", String(total));
-      } catch (e) {}
-      elTotal.textContent = total === null ? "—" : total;
-
-      /* --- Frase aleatoria, distinta a la de la visita anterior --- */
+      /* --- Frase aleatoria, distinta a la anterior --- */
       var frases = [];
       var items = document.querySelectorAll("#frases li");
       for (var i = 0; i < items.length; i++) {
