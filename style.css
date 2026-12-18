@@ -343,12 +343,17 @@ a.tarjeta:focus-visible::before {
   outline-offset: 3px;
 }
 
-.ordenar {
+.ordenar-caja {
   position: relative;
   flex: 0 0 auto;
-  min-width: 12rem; /* para que no cambie de tamaño al rotar el texto */
+}
+
+.ordenar {
+  position: relative;
+  display: block;
+  min-width: 12rem; /* para que no cambie de tamaño al elegir otra opción */
   min-height: 2.15rem;
-  padding: 0.35rem 0.75rem 0.15rem 1.75rem;
+  padding: 0.35rem 2rem 0.15rem 1.75rem;
   font: inherit;
   font-size: 0.85rem;
   font-weight: 700;
@@ -373,21 +378,111 @@ a.tarjeta:focus-visible::before {
   background-color: var(--acento);
 }
 
+/* Flechita a la derecha (apunta hacia abajo; hacia arriba si está abierto) */
+.ordenar::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  width: 0;
+  height: 0;
+  margin-top: -0.1rem;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid currentColor;
+}
+
+.ordenar[aria-expanded="true"]::after {
+  border-top: 0;
+  border-bottom: 5px solid currentColor;
+}
+
 .ordenar:hover,
-.ordenar:focus-visible {
+.ordenar:focus-visible,
+.ordenar[aria-expanded="true"] {
   background-color: var(--acento);
   border-color: var(--acento);
   color: var(--sobre-acento);
 }
 
 .ordenar:hover::before,
-.ordenar:focus-visible::before {
+.ordenar:focus-visible::before,
+.ordenar[aria-expanded="true"]::before {
   background-color: var(--sobre-acento);
 }
 
 .ordenar:focus-visible {
   outline: 2px solid var(--acento);
   outline-offset: 3px;
+}
+
+/* Lista de opciones: cae justo debajo del botón, encima de las tarjetas.
+   La opción elegida lleva el cuadradito relleno; las demás, hueco. */
+.ordenar-lista {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 20;
+  min-width: 100%;
+  margin-top: 0.25rem;
+  background-color: var(--tarjeta);
+  border: var(--grosor-borde) solid var(--acento);
+}
+
+.ordenar-opcion {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0.35rem 0.75rem 0.15rem 1.75rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--texto);
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ordenar-opcion + .ordenar-opcion {
+  border-top: 1px solid var(--borde);
+}
+
+.ordenar-opcion::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.6rem;
+  width: 8px;
+  height: 8px;
+  transform: translateY(-50%);
+  border: 1px solid var(--acento);
+  background-color: transparent;
+}
+
+.ordenar-opcion[aria-selected="true"]::before {
+  background-color: var(--acento);
+}
+
+.ordenar-opcion:hover,
+.ordenar-opcion:focus-visible {
+  background-color: var(--acento);
+  color: var(--sobre-acento);
+  outline: none; /* el cambio de color ya marca la opción */
+}
+
+.ordenar-opcion:hover::before,
+.ordenar-opcion:focus-visible::before {
+  border-color: var(--sobre-acento);
+}
+
+.ordenar-opcion[aria-selected="true"]:hover::before,
+.ordenar-opcion[aria-selected="true"]:focus-visible::before {
+  background-color: var(--sobre-acento);
 }
 
 .sin-resultados {
