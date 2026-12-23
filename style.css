@@ -15,6 +15,23 @@
   --texto-suave: #bdb49f;
   --acento: #dcd3b6;
   --sobre-acento: #2f2724; /* texto oscuro sobre fondo crema */
+
+  /* Animación de barrido (estilo menús de NieR): al pasar el cursor, el
+     crema avanza de izquierda a derecha; al quitarlo, retrocede de
+     derecha a izquierda. El texto cambia de color a mitad del barrido. */
+  --barrido: 0.3s;        /* lo que tarda el barrido (ida y vuelta) */
+  --giro-texto: 0.12s;    /* lo que tarda el texto en cambiar de color */
+  --retraso-texto: 0.09s; /* espera antes de que el texto cambie */
+}
+
+/* Si la persona tiene activada la opción de "reducir movimiento" en su
+   sistema, el cambio es instantáneo, sin animación. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --barrido: 0s;
+    --giro-texto: 0s;
+    --retraso-texto: 0s;
+  }
 }
 
 /* --- Base --- */
@@ -111,6 +128,26 @@ h3 {
   padding: 2rem 1.5rem 0;
 }
 
+/* --- Barrido de color ---
+   Todo lo que se rellena de crema al seleccionarlo comparte esta regla:
+   lleva un relleno crema de ancho 0 que, al seleccionar, crece hasta el
+   100 % (y al soltar vuelve a 0). El crema siempre nace en el borde
+   izquierdo. Abajo, cada elemento solo dice cuándo se "llena". */
+nav a,
+.atras,
+a.tarjeta,
+.avance,
+.ordenar,
+.ordenar-opcion {
+  background-image: linear-gradient(var(--acento), var(--acento));
+  background-repeat: no-repeat;
+  background-position: left top;
+  background-size: 0% 100%;
+  transition: background-size var(--barrido) ease-in-out,
+    color var(--giro-texto) ease var(--retraso-texto),
+    border-color var(--giro-texto) ease var(--retraso-texto);
+}
+
 /* --- Navegación (se rellena de crema al seleccionarla) --- */
 nav {
   display: flex;
@@ -128,8 +165,6 @@ nav a {
   text-decoration: none;
   color: var(--texto);
   border: var(--grosor-borde) solid var(--borde);
-  transition: background-color 0.15s ease, color 0.15s ease,
-    border-color 0.15s ease;
 }
 
 /* Marca cuadrada, centrada a la izquierda */
@@ -142,11 +177,12 @@ nav a::before {
   height: 8px;
   transform: translateY(-50%);
   background-color: var(--acento);
+  transition: background-color var(--giro-texto) ease var(--retraso-texto);
 }
 
 nav a:hover,
 nav a:focus-visible {
-  background-color: var(--acento);
+  background-size: 101% 100%;
   border-color: var(--acento);
   color: var(--sobre-acento);
 }
@@ -169,8 +205,6 @@ nav a:focus-visible::before {
   background-color: transparent;
   border: var(--grosor-borde) solid var(--borde);
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease,
-    border-color 0.15s ease;
 }
 
 .atras svg {
@@ -183,7 +217,7 @@ nav a:focus-visible::before {
 
 .atras:hover,
 .atras:focus-visible {
-  background-color: var(--acento);
+  background-size: 101% 100%;
   border-color: var(--acento);
   color: var(--sobre-acento);
 }
@@ -208,8 +242,6 @@ nav a:focus-visible::before {
   padding: 0.85rem 1rem 0.85rem 2.5rem;
   background-color: var(--tarjeta);
   border: var(--grosor-borde) solid var(--borde);
-  transition: background-color 0.15s ease, color 0.15s ease,
-    border-color 0.15s ease;
 }
 
 /* Marca cuadrada, centrada a la izquierda */
@@ -222,11 +254,13 @@ nav a:focus-visible::before {
   height: 8px;
   transform: translateY(-50%);
   background-color: var(--acento);
+  transition: background-color var(--giro-texto) ease var(--retraso-texto);
 }
 
 .tarjeta p {
   margin: 0 0 0.75rem;
   color: var(--texto-suave);
+  transition: color var(--giro-texto) ease var(--retraso-texto);
 }
 
 .tarjeta p:last-child {
@@ -242,14 +276,14 @@ a.tarjeta {
 
 a.tarjeta:hover,
 a.tarjeta:focus-visible {
-  background-color: var(--acento);
+  background-size: 101% 100%;
   border-color: var(--acento);
   color: var(--sobre-acento);
 }
 
 a.tarjeta:hover p,
 a.tarjeta:focus-visible p {
-  color: inherit;
+  color: var(--sobre-acento);
 }
 
 a.tarjeta:hover::before,
@@ -363,8 +397,6 @@ a.tarjeta:focus-visible::before {
   background-color: transparent;
   border: var(--grosor-borde) solid var(--borde);
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease,
-    border-color 0.15s ease;
 }
 
 .ordenar::before {
@@ -376,6 +408,7 @@ a.tarjeta:focus-visible::before {
   height: 8px;
   transform: translateY(-50%);
   background-color: var(--acento);
+  transition: background-color var(--giro-texto) ease var(--retraso-texto);
 }
 
 /* Flechita a la derecha (apunta hacia abajo; hacia arriba si está abierto) */
@@ -400,7 +433,7 @@ a.tarjeta:focus-visible::before {
 .ordenar:hover,
 .ordenar:focus-visible,
 .ordenar[aria-expanded="true"] {
-  background-color: var(--acento);
+  background-size: 101% 100%;
   border-color: var(--acento);
   color: var(--sobre-acento);
 }
@@ -445,7 +478,6 @@ a.tarjeta:focus-visible::before {
   border: 0;
   border-radius: 0;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .ordenar-opcion + .ordenar-opcion {
@@ -462,6 +494,8 @@ a.tarjeta:focus-visible::before {
   transform: translateY(-50%);
   border: 1px solid var(--acento);
   background-color: transparent;
+  transition: background-color var(--giro-texto) ease var(--retraso-texto),
+    border-color var(--giro-texto) ease var(--retraso-texto);
 }
 
 .ordenar-opcion[aria-selected="true"]::before {
@@ -470,7 +504,7 @@ a.tarjeta:focus-visible::before {
 
 .ordenar-opcion:hover,
 .ordenar-opcion:focus-visible {
-  background-color: var(--acento);
+  background-size: 101% 100%;
   color: var(--sobre-acento);
   outline: none; /* el cambio de color ya marca la opción */
 }
@@ -564,7 +598,7 @@ a.tarjeta:focus-visible::before {
   height: 6px;
   margin-top: 0.6rem;
   border: 1px solid var(--borde);
-  transition: border-color 0.15s ease;
+  transition: border-color var(--giro-texto) ease var(--retraso-texto);
 }
 
 .avance-barra::before {
@@ -573,13 +607,13 @@ a.tarjeta:focus-visible::before {
   height: 100%;
   width: calc(var(--avance) * 1%);
   background-color: var(--acento);
-  transition: background-color 0.15s ease;
+  transition: background-color var(--giro-texto) ease var(--retraso-texto);
 }
 
 /* Al pasar el cursor, la tarjeta se invierte (como las categorías) */
 .avance:hover,
 .avance:focus-within {
-  background-color: var(--acento);
+  background-size: 101% 100%;
   border-color: var(--acento);
   color: var(--sobre-acento);
 }
