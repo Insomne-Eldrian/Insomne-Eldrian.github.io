@@ -2,19 +2,31 @@
    [Reliweb] Inspirado en los menús de NieR: Automata
    Fondo marrón grisáceo rojizo oscuro, acento crema, líneas
    finas y esquinas rectas. Un solo tema (oscuro). [Fuck the light theme users].
+
+   ¿QUÉ QUIERES CAMBIAR?
+     Colores, medidas y velocidad de la animación → "Variables"
+     Qué se rellena de crema al seleccionarlo     → "Barrido de color"
+     El cuadradito de botones y tarjetas          → "Cuadraditos"
    ========================================================== */
 
-/* --- Variables: la paleta completa vive aquí --- */
+/* --- Variables: los valores que más se ajustan viven aquí --- */
 :root {
   color-scheme: dark;
+
+  /* Colores */
   --fondo: #3b322f;
   --tarjeta: #332b28;
   --borde: #62564f;
-  --grosor-borde: 2px;
   --texto: #d0c9b5;
   --texto-suave: #bdb49f;
   --acento: #dcd3b6;
   --sobre-acento: #2f2724; /* texto oscuro sobre fondo crema */
+
+  /* Medidas */
+  --grosor-borde: 2px;
+  --cuadrito: 8px;          /* lado del cuadradito decorativo */
+  --ancho-lista: 40rem;     /* ancho máximo de tarjetas, buscador y progreso */
+  --ancho-frase: 36rem;     /* ancho de la caja de frases */
 
   /* Animación de barrido (estilo menús de NieR): al pasar el cursor, el
      crema avanza de izquierda a derecha; al quitarlo, retrocede de
@@ -73,7 +85,8 @@ a {
   color: var(--acento);
 }
 
-a:focus-visible {
+/* Contorno al moverse con el teclado */
+:focus-visible {
   outline: 2px solid var(--acento);
   outline-offset: 3px;
 }
@@ -115,24 +128,31 @@ h3 {
   margin: 0 0 0.5rem;
 }
 
-/* --- Barra superior: botones a la izquierda, caja de frases a la derecha ---
-   .barra ocupa todo el ancho de la página, así que la caja (.lateral)
-   se pega al borde derecho real. Si no caben las dos cosas en una
-   fila, la caja baja debajo de los botones (sigue a la derecha). */
-.barra {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  column-gap: 1.5rem;
-  padding: 2rem 1.5rem 0;
+/* ==========================================================
+   Piezas compartidas por botones y tarjetas
+   ========================================================== */
+
+/* --- Cuadraditos ---
+   La marca cuadrada, centrada a la izquierda. */
+nav a::before,
+.tarjeta::before,
+.buscador::before,
+.ordenar::before,
+.ordenar-opcion::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.6rem;
+  width: var(--cuadrito);
+  height: var(--cuadrito);
+  transform: translateY(-50%);
+  background-color: var(--acento);
+  transition: background-color var(--giro-texto) ease var(--retraso-texto);
 }
 
 /* --- Barrido de color ---
-   Todo lo que se rellena de crema al seleccionarlo comparte esta regla:
-   lleva un relleno crema de ancho 0 que, al seleccionar, crece hasta el
-   100 % (y al soltar vuelve a 0). El crema siempre nace en el borde
-   izquierdo. Abajo, cada elemento solo dice cuándo se "llena". */
+   Todo lo que se rellena de crema al seleccionarlo está en estas reglas.
+   Primera: lleva un relleno crema de ancho 0. */
 nav a,
 .atras,
 a.tarjeta,
@@ -148,7 +168,55 @@ a.tarjeta,
     border-color var(--giro-texto) ease var(--retraso-texto);
 }
 
-/* --- Navegación (se rellena de crema al seleccionarla) --- */
+/* Segunda: cuándo se "llena" (crece hasta el 100 %; al soltar vuelve
+   a 0). El crema siempre nace en el borde izquierdo. */
+nav a:hover,
+nav a:focus-visible,
+.atras:hover,
+.atras:focus-visible,
+a.tarjeta:hover,
+a.tarjeta:focus-visible,
+.avance:hover,
+.avance:focus-within,
+.ordenar:hover,
+.ordenar:focus-visible,
+.ordenar[aria-expanded="true"] {
+  background-size: 101% 100%;
+  border-color: var(--acento);
+  color: var(--sobre-acento);
+}
+
+/* Tercera: el cuadradito se oscurece para verse sobre el crema */
+nav a:hover::before,
+nav a:focus-visible::before,
+a.tarjeta:hover::before,
+a.tarjeta:focus-visible::before,
+.avance:hover::before,
+.avance:focus-within::before,
+.ordenar:hover::before,
+.ordenar:focus-visible::before,
+.ordenar[aria-expanded="true"]::before {
+  background-color: var(--sobre-acento);
+}
+
+/* ==========================================================
+   Cada elemento
+   ========================================================== */
+
+/* --- Barra superior: botones a la izquierda, caja de frases a la derecha ---
+   .barra ocupa todo el ancho de la página, así que la caja (.lateral)
+   se pega al borde derecho real. Si no caben las dos cosas en una
+   fila, la caja baja debajo de los botones (sigue a la derecha). */
+.barra {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: 1.5rem;
+  padding: 2rem 1.5rem 0;
+}
+
+/* --- Navegación --- */
 nav {
   display: flex;
   flex-wrap: wrap;
@@ -165,31 +233,6 @@ nav a {
   text-decoration: none;
   color: var(--texto);
   border: var(--grosor-borde) solid var(--borde);
-}
-
-/* Marca cuadrada, centrada a la izquierda */
-nav a::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 0.6rem;
-  width: 8px;
-  height: 8px;
-  transform: translateY(-50%);
-  background-color: var(--acento);
-  transition: background-color var(--giro-texto) ease var(--retraso-texto);
-}
-
-nav a:hover,
-nav a:focus-visible {
-  background-size: 101% 100%;
-  border-color: var(--acento);
-  color: var(--sobre-acento);
-}
-
-nav a:hover::before,
-nav a:focus-visible::before {
-  background-color: var(--sobre-acento);
 }
 
 /* --- Botón de retroceso (cuadrado, arriba a la izquierda) --- */
@@ -215,25 +258,13 @@ nav a:focus-visible::before {
   stroke-width: 2;
 }
 
-.atras:hover,
-.atras:focus-visible {
-  background-size: 101% 100%;
-  border-color: var(--acento);
-  color: var(--sobre-acento);
-}
-
-.atras:focus-visible {
-  outline: 2px solid var(--acento);
-  outline-offset: 3px;
-}
-
 /* --- Tarjetas --- */
 .categorias,
 .proyectos {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  max-width: 40rem;
+  max-width: var(--ancho-lista);
   margin-bottom: 2rem;
 }
 
@@ -244,17 +275,8 @@ nav a:focus-visible::before {
   border: var(--grosor-borde) solid var(--borde);
 }
 
-/* Marca cuadrada, centrada a la izquierda */
 .tarjeta::before {
-  content: "";
-  position: absolute;
-  top: 50%;
   left: 1rem;
-  width: 8px;
-  height: 8px;
-  transform: translateY(-50%);
-  background-color: var(--acento);
-  transition: background-color var(--giro-texto) ease var(--retraso-texto);
 }
 
 .tarjeta p {
@@ -267,28 +289,16 @@ nav a:focus-visible::before {
   margin-bottom: 0;
 }
 
-/* Tarjetas que son enlaces completos: al seleccionarlas se invierten */
+/* Tarjetas que son enlaces completos */
 a.tarjeta {
   display: block;
   color: inherit;
   text-decoration: none;
 }
 
-a.tarjeta:hover,
-a.tarjeta:focus-visible {
-  background-size: 101% 100%;
-  border-color: var(--acento);
-  color: var(--sobre-acento);
-}
-
 a.tarjeta:hover p,
 a.tarjeta:focus-visible p {
   color: var(--sobre-acento);
-}
-
-a.tarjeta:hover::before,
-a.tarjeta:focus-visible::before {
-  background-color: var(--sobre-acento);
 }
 
 /* --- Categorías: botones finos y largos, en una sola línea --- */
@@ -320,13 +330,12 @@ a.tarjeta:focus-visible::before {
 }
 
 /* --- Buscador y botón de orden (los crea buscador.js) ---
-   Misma estética que los botones de arriba: borde fino, cuadradito
-   a la izquierda y, al seleccionarlos, se rellenan de crema. */
+   Misma estética que los botones de arriba. */
 .herramientas {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  max-width: 40rem;
+  max-width: var(--ancho-lista);
   margin-bottom: 0.6rem;
 }
 
@@ -336,14 +345,6 @@ a.tarjeta:focus-visible::before {
 }
 
 .buscador::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 0.6rem;
-  width: 8px;
-  height: 8px;
-  transform: translateY(-50%);
-  background-color: var(--acento);
   pointer-events: none;
 }
 
@@ -372,11 +373,6 @@ a.tarjeta:focus-visible::before {
   border-color: var(--acento);
 }
 
-.buscador input:focus-visible {
-  outline: 2px solid var(--acento);
-  outline-offset: 3px;
-}
-
 .ordenar-caja {
   position: relative;
   flex: 0 0 auto;
@@ -399,18 +395,6 @@ a.tarjeta:focus-visible::before {
   cursor: pointer;
 }
 
-.ordenar::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 0.6rem;
-  width: 8px;
-  height: 8px;
-  transform: translateY(-50%);
-  background-color: var(--acento);
-  transition: background-color var(--giro-texto) ease var(--retraso-texto);
-}
-
 /* Flechita a la derecha (apunta hacia abajo; hacia arriba si está abierto) */
 .ordenar::after {
   content: "";
@@ -428,25 +412,6 @@ a.tarjeta:focus-visible::before {
 .ordenar[aria-expanded="true"]::after {
   border-top: 0;
   border-bottom: 5px solid currentColor;
-}
-
-.ordenar:hover,
-.ordenar:focus-visible,
-.ordenar[aria-expanded="true"] {
-  background-size: 101% 100%;
-  border-color: var(--acento);
-  color: var(--sobre-acento);
-}
-
-.ordenar:hover::before,
-.ordenar:focus-visible::before,
-.ordenar[aria-expanded="true"]::before {
-  background-color: var(--sobre-acento);
-}
-
-.ordenar:focus-visible {
-  outline: 2px solid var(--acento);
-  outline-offset: 3px;
 }
 
 /* Lista de opciones: cae justo debajo del botón, encima de las tarjetas.
@@ -485,13 +450,6 @@ a.tarjeta:focus-visible::before {
 }
 
 .ordenar-opcion::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 0.6rem;
-  width: 8px;
-  height: 8px;
-  transform: translateY(-50%);
   border: 1px solid var(--acento);
   background-color: transparent;
   transition: background-color var(--giro-texto) ease var(--retraso-texto),
@@ -502,6 +460,8 @@ a.tarjeta:focus-visible::before {
   background-color: var(--acento);
 }
 
+/* Las opciones van aparte de la regla general para que las líneas que
+   las separan no cambien de color. */
 .ordenar-opcion:hover,
 .ordenar-opcion:focus-visible {
   background-size: 101% 100%;
@@ -520,7 +480,7 @@ a.tarjeta:focus-visible::before {
 }
 
 .sin-resultados {
-  max-width: 40rem;
+  max-width: var(--ancho-lista);
   margin: 0 0 0.6rem;
   color: var(--texto-suave);
 }
@@ -531,7 +491,9 @@ a.tarjeta:focus-visible::before {
   display: none !important;
 }
 
-/* --- Tarjetas de proyecto --- */
+/* --- Tarjetas de proyecto ---
+   Las tres reglas siguientes son para tarjetas que NO son un enlace
+   entero (un <article> con su propio enlace y etiquetas). */
 .proyectos .tarjeta:hover {
   border-color: var(--acento);
 }
@@ -555,7 +517,7 @@ a.tarjeta:focus-visible::before {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  max-width: 40rem;
+  max-width: var(--ancho-lista);
   margin-bottom: 2rem;
   padding: 0.75rem;
   background-color: var(--tarjeta);
@@ -610,33 +572,22 @@ a.tarjeta:focus-visible::before {
   transition: background-color var(--giro-texto) ease var(--retraso-texto);
 }
 
-/* Al pasar el cursor, la tarjeta se invierte (como las categorías) */
-.avance:hover,
-.avance:focus-within {
-  background-size: 101% 100%;
-  border-color: var(--acento);
-  color: var(--sobre-acento);
-}
-
-.avance:hover::before,
-.avance:focus-within::before {
-  background-color: var(--sobre-acento);
-}
-
-.avance:hover .avance-barra {
+.avance:hover .avance-barra,
+.avance:focus-within .avance-barra {
   border-color: var(--sobre-acento);
 }
 
-.avance:hover .avance-barra::before {
+.avance:hover .avance-barra::before,
+.avance:focus-within .avance-barra::before {
   background-color: var(--sobre-acento);
 }
 
 /* --- Caja de frases (arriba a la derecha) ---
    Es una .tarjeta (con su cuadradito) pero NO es un enlace, así que
    no cambia de color al pasar el cursor.
-   Para hacerla más ancha o más estrecha, cambia el 'width' de .lateral. */
+   Su ancho se cambia con --ancho-frase, en "Variables". */
 .lateral {
-  width: 36rem;
+  width: var(--ancho-frase);
   max-width: 100%;
   margin-left: auto; /* la empuja a la derecha */
   margin-bottom: 1rem;
