@@ -8,7 +8,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>[Reliweb]</title>
+  <!-- Fondo oscuro desde el primer instante (sin destello claro) -->
+  <meta name="color-scheme" content="dark">
+  <!-- Sin icono de pestaña: evita que el navegador pida uno que no existe.
+       Si algún día tienes uno, pon aquí su ruta en href. -->
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/style.css">
+  <!-- Las páginas de los botones de arriba se descargan por adelantado -->
+  <link rel="prefetch" href="/">
+  <link rel="prefetch" href="/programas/">
+  <link rel="prefetch" href="/juegos/">
+  <link rel="prefetch" href="/escritos/">
+  <script src="/atras.js" defer></script>
 </head>
 <body>
   <!-- Barra superior: botones a la izquierda, caja de frases a la derecha -->
@@ -177,6 +188,5 @@
       try { localStorage.setItem("reliweb-frase", String(indice)); } catch (e) {}
     })();
   </script>
-  <script src="/atras.js"></script>
 </body>
 </html>

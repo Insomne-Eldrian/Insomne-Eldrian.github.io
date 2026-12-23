@@ -115,6 +115,11 @@
     lista.parentNode.insertBefore(barra, lista);
     lista.parentNode.insertBefore(vacio, lista);
 
+    /* Marca invisible donde terminan las tarjetas: al ordenar se colocan
+       antes de ella, y lo que escribas después se queda en su sitio */
+    var fin = document.createTextNode("");
+    if (tarjetas.length) lista.insertBefore(fin, tarjetas[tarjetas.length - 1].nextSibling);
+
     /* --- Filtrar --- */
     function filtrar() {
       var palabras = normalizar(campo.value).split(/\s+/).filter(Boolean);
@@ -156,13 +161,14 @@
       return r || a.orden - b.orden;
     }
 
-    var actual = "defecto";
-
     function elegir(id) {
-      actual = id;
       datos.slice().sort(function (a, b) { return comparar(id, a, b); })
-        .forEach(function (d) { lista.appendChild(d.el); });
+        .forEach(function (d) { lista.insertBefore(d.el, fin); });
+      marcar(id);
+    }
 
+    /* Señala la opción elegida y la escribe en el botón */
+    function marcar(id) {
       botonesOpcion.forEach(function (b) {
         b.setAttribute("aria-selected", b.getAttribute("data-orden") === id ? "true" : "false");
       });
@@ -216,11 +222,10 @@
       else if (e.key === "ArrowUp") { e.preventDefault(); enfocarOpcion(i - 1); }
       else if (e.key === "Home") { e.preventDefault(); enfocarOpcion(0); }
       else if (e.key === "End") { e.preventDefault(); enfocarOpcion(botonesOpcion.length - 1); }
-      else if (e.key === "Escape") { e.preventDefault(); cerrar(true); }
       else if (e.key === "Tab") { cerrar(false); }
     });
 
-    /* Al hacer clic fuera, o al salir con Escape, se cierra */
+    /* Al hacer clic fuera, o al pulsar Escape, se cierra */
     document.addEventListener("click", function (e) {
       if (abierto() && !contenedor.contains(e.target)) cerrar(false);
     });
@@ -236,7 +241,7 @@
       }
     });
 
-    elegir("defecto");
+    marcar("defecto"); /* al cargar no se mueve ninguna tarjeta */
   }
 
   for (var i = 0; i < listas.length; i++) iniciar(listas[i], i);
